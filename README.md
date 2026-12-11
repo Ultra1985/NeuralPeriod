@@ -56,6 +56,58 @@ The first milestone is intentionally simple:
 
 From there, different models and techniques can be compared against the same baseline.
 
+## 📊 Baseline Results
+
+The first NeuralPeriod baseline uses a standard multilayer perceptron (MLP) trained on a sine wave.
+
+The model is trained only on:
+
+```text
+0 ≤ x ≤ 4π
+```
+
+and evaluated on the unseen extrapolation interval:
+
+```text
+4π < x ≤ 12π
+```
+
+### Baseline Configuration
+
+| Setting | Value |
+| --- | --- |
+| Model | Multilayer Perceptron (MLP) |
+| Hidden Layers | 3 |
+| Hidden Dimension | 128 |
+| Activation | Tanh |
+| Optimizer | Adam |
+| Learning Rate | 0.001 |
+| Training Epochs | 3000 |
+| Random Seed | 42 |
+| Training Samples | 256 |
+| Extrapolation Samples | 512 |
+
+### Results
+
+| Metric | Training | Extrapolation |
+| --- | ---: | ---: |
+| MSE | 0.000036 | 4.019502 |
+| MAE | 0.004393 | 1.811003 |
+| RMSE | — | 2.004870 |
+
+The baseline MLP achieves very low error within the training interval but performs substantially worse on the unseen extrapolation interval.
+
+This demonstrates the central challenge explored by NeuralPeriod:
+
+> **Accurately fitting a periodic function within the training range does not necessarily mean that a neural network has learned to extrapolate the underlying periodic structure.**
+
+### Visualization
+
+![Baseline MLP periodic extrapolation](results/baseline_mlp.png)
+
+The visualization compares the true periodic function with the model's predictions. The training boundary separates the region observed during training from the unseen extrapolation region.
+
+These measurements establish the initial NeuralPeriod baseline. Future architectures and techniques can be evaluated against the same experimental setup to determine whether they improve periodic extrapolation.
 ## 🤝 Contributing
 
 NeuralPeriod is open to contributors interested in machine learning, neural networks, time-series modelling, signal processing, or experimental research.
