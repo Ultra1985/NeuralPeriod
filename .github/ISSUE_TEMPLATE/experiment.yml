@@ -1,0 +1,74 @@
+name: Experiment Proposal
+description: Propose a new model, method, dataset, or experiment for NeuralPeriod
+title: "[Experiment]: "
+labels:
+  - experiment
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose an experiment that could help us better understand
+        periodic extrapolation in neural networks.
+
+  - type: input
+    id: name
+    attributes:
+      label: Experiment Name
+      description: Give the experiment a short descriptive name.
+      placeholder: "Example: SIREN periodic extrapolation baseline"
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: Experiment Idea
+      description: Explain what you want to test.
+      placeholder: Describe the proposed experiment.
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Why might this approach improve or help us understand periodic extrapolation?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Model Architecture
+        - Activation Function
+        - Representation
+        - Dataset
+        - Training Method
+        - Evaluation Metric
+        - Visualization
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Baseline Comparison
+      description: Explain how the experiment should be compared with the existing NeuralPeriod baseline.
+      placeholder: "Example: Use the same training and extrapolation intervals and compare MSE."
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Add relevant papers, repositories, or other references if available.
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I am interested in implementing this experiment.

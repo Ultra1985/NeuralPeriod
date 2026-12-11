@@ -1,0 +1,82 @@
+name: Bug Report
+description: Report a reproducible problem in NeuralPeriod
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem with NeuralPeriod.
+
+        Please provide enough information for the issue to be reproduced.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem Description
+      description: Clearly describe the problem you encountered.
+      placeholder: Describe what went wrong.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: List the steps needed to reproduce the issue.
+      placeholder: |
+        1. Run ...
+        2. Configure ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or Error Output
+      description: Paste relevant error messages or logs here.
+      render: shell
+
+  - type: input
+    id: python
+    attributes:
+      label: Python Version
+      placeholder: "Example: Python 3.12"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating System
+      placeholder: "Example: macOS 15, Ubuntu 24.04, Windows 11"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues before creating this report.
+          required: true
+        - label: I can reproduce this issue.
+          required: true
