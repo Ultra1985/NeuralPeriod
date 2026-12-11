@@ -1,0 +1,62 @@
+"""Utilities for comparing NeuralPeriod benchmark results."""
+
+from pathlib import Path
+
+from neuralperiod.benchmark.storage import load_benchmark_result
+
+
+def load_aggregate_results(
+    paths: list[str | Path],
+) -> list[dict]:
+    """Load multiple aggregate benchmark result files."""
+
+    results = []
+
+    for path in paths:
+        results.append(
+            load_benchmark_result(path)
+        )
+
+    return results
+
+
+def format_metric(
+    metric: dict,
+) -> str:
+    """Format a mean and standard deviation."""
+
+    return (
+        f"{metric['mean']:.6f} "
+        f"± {metric['std']:.6f}"
+    )
+
+
+def build_comparison_table(
+    results: list[dict],
+) -> str:
+    """Create a Markdown comparison table."""
+
+    if not results:
+        raise ValueError(
+            "results must contain at least one benchmark result"
+        )
+
+    lines = [
+        "| Model | Dataset | Extrapolation MSE | "
+        "Extrapolation MAE | Extrapolation RMSE |",
+        "| --- | --- | ---: | ---: | ---: |",
+    ]
+
+    for result in results:
+        metrics = result["extrapolation_metrics"]
+
+        lines.append(
+            "| "
+            f"{result['model_name']} | "
+            f"{result['dataset_name']} | "
+            f"{format_metric(metrics['mse'])} | "
+            f"{format_metric(metrics['mae'])} | "
+            f"{format_metric(metrics['rmse'])} |"
+        )
+
+    return "\n".join(lines)

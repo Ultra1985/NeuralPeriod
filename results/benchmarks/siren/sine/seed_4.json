@@ -1,0 +1,24 @@
+{
+  "model_name": "SIREN",
+  "dataset_name": "sine",
+  "config": {
+    "train_start": 0.0,
+    "train_end": 12.566370614359172,
+    "test_end": 37.69911184307752,
+    "train_points": 256,
+    "test_points": 512,
+    "epochs": 3000,
+    "learning_rate": 0.001,
+    "seed": 4
+  },
+  "training_metrics": {
+    "mse": 0.49339592456817627,
+    "mae": 0.6305739879608154,
+    "rmse": 0.7024214721719263
+  },
+  "extrapolation_metrics": {
+    "mse": 0.49718350172042847,
+    "mae": 0.634023129940033,
+    "rmse": 0.7051124036069912
+  }
+}

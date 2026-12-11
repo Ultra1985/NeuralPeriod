@@ -108,6 +108,24 @@ This demonstrates the central challenge explored by NeuralPeriod:
 The visualization compares the true periodic function with the model's predictions. The training boundary separates the region observed during training from the unseen extrapolation region.
 
 These measurements establish the initial NeuralPeriod baseline. Future architectures and techniques can be evaluated against the same experimental setup to determine whether they improve periodic extrapolation.
+
+## 🔬 Model Comparison
+
+NeuralPeriod now evaluates models across multiple random seeds using a standardized periodic extrapolation benchmark.
+
+Both models below were evaluated on the sine benchmark using the same training and extrapolation protocol.
+
+| Model | Extrapolation MSE | Extrapolation MAE | Extrapolation RMSE |
+| --- | ---: | ---: | ---: |
+| MLP | 4.098638 ± 0.870858 | 1.815512 ± 0.229716 | 2.011635 ± 0.227951 |
+| SIREN | **0.502372 ± 0.003616** | **0.636399 ± 0.002570** | **0.708777 ± 0.002553** |
+
+Under the current sine-wave benchmark, SIREN substantially outperforms the standard Tanh MLP baseline and also shows much lower variation across random seeds.
+
+These results do **not** imply that SIREN solves periodic extrapolation in general. Additional periodic functions, extrapolation distances, architectures, and experimental conditions must be evaluated before broader conclusions can be made.
+
+Machine-readable benchmark results are available in `results/benchmarks/`.
+
 ## 🤝 Contributing
 
 NeuralPeriod is open to contributors interested in machine learning, neural networks, time-series modelling, signal processing, or experimental research.
