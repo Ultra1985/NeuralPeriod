@@ -1,0 +1,24 @@
+{
+  "model_name": "siren",
+  "dataset_name": "cosine",
+  "config": {
+    "train_start": 0.0,
+    "train_end": 12.566370614359172,
+    "test_end": 37.69911184307752,
+    "train_points": 256,
+    "test_points": 512,
+    "epochs": 3000,
+    "learning_rate": 0.001,
+    "seed": 5
+  },
+  "training_metrics": {
+    "mse": 0.49404972791671753,
+    "mae": 0.6329843401908875,
+    "rmse": 0.702886710584798
+  },
+  "extrapolation_metrics": {
+    "mse": 0.5128737688064575,
+    "mae": 0.6446489095687866,
+    "rmse": 0.7161520570426769
+  }
+}

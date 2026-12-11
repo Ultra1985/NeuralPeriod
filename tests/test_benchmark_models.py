@@ -1,0 +1,60 @@
+"""Tests for the NeuralPeriod benchmark model registry."""
+
+import pytest
+
+from neuralperiod.benchmark.models import (
+    get_model_factory,
+    list_models,
+)
+from neuralperiod.models.mlp import MLP
+from neuralperiod.models.siren import SIREN
+
+
+def test_registered_models() -> None:
+    """Standard benchmark models should be registered."""
+
+    models = list_models()
+
+    assert "mlp" in models
+    assert "siren" in models
+
+
+def test_mlp_factory() -> None:
+    """MLP registry entry should create an MLP."""
+
+    factory = get_model_factory("mlp")
+
+    model = factory()
+
+    assert isinstance(model, MLP)
+
+
+def test_siren_factory() -> None:
+    """SIREN registry entry should create a SIREN."""
+
+    factory = get_model_factory("siren")
+
+    model = factory()
+
+    assert isinstance(model, SIREN)
+
+
+def test_factories_create_new_models() -> None:
+    """Factories should return fresh model instances."""
+
+    factory = get_model_factory("mlp")
+
+    first = factory()
+    second = factory()
+
+    assert first is not second
+
+
+def test_unknown_model_rejected() -> None:
+    """Unknown model names should raise a clear error."""
+
+    with pytest.raises(
+        ValueError,
+        match="Unknown model",
+    ):
+        get_model_factory("does_not_exist")

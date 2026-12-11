@@ -1,5 +1,5 @@
 {
-  "model_name": "MLP",
+  "model_name": "mlp",
   "dataset_name": "sine",
   "seeds": [
     1,
