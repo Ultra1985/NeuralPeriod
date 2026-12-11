@@ -1,0 +1,24 @@
+{
+  "model_name": "mlp",
+  "dataset_name": "multi_frequency",
+  "config": {
+    "train_start": 0.0,
+    "train_end": 12.566370614359172,
+    "test_end": 37.69911184307752,
+    "train_points": 256,
+    "test_points": 512,
+    "epochs": 3000,
+    "learning_rate": 0.001,
+    "seed": 1
+  },
+  "training_metrics": {
+    "mse": 0.00012800240074284375,
+    "mae": 0.008128752931952477,
+    "rmse": 0.011313814597333816
+  },
+  "extrapolation_metrics": {
+    "mse": 7.734135627746582,
+    "mae": 2.592865228652954,
+    "rmse": 2.781031396397132
+  }
+}

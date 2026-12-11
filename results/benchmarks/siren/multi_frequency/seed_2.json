@@ -1,0 +1,24 @@
+{
+  "model_name": "siren",
+  "dataset_name": "multi_frequency",
+  "config": {
+    "train_start": 0.0,
+    "train_end": 12.566370614359172,
+    "test_end": 37.69911184307752,
+    "train_points": 256,
+    "test_points": 512,
+    "epochs": 3000,
+    "learning_rate": 0.001,
+    "seed": 2
+  },
+  "training_metrics": {
+    "mse": 0.6275214552879333,
+    "mae": 0.6421418190002441,
+    "rmse": 0.7921625182296455
+  },
+  "extrapolation_metrics": {
+    "mse": 0.6273292303085327,
+    "mae": 0.6428586840629578,
+    "rmse": 0.7920411796797769
+  }
+}

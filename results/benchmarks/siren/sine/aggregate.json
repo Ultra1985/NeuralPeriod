@@ -1,5 +1,5 @@
 {
-  "model_name": "SIREN",
+  "model_name": "siren",
   "dataset_name": "sine",
   "seeds": [
     1,

@@ -1,0 +1,24 @@
+{
+  "model_name": "mlp",
+  "dataset_name": "cosine",
+  "config": {
+    "train_start": 0.0,
+    "train_end": 12.566370614359172,
+    "test_end": 37.69911184307752,
+    "train_points": 256,
+    "test_points": 512,
+    "epochs": 3000,
+    "learning_rate": 0.001,
+    "seed": 2
+  },
+  "training_metrics": {
+    "mse": 0.014028312638401985,
+    "mae": 0.10546498745679855,
+    "rmse": 0.11844117796780808
+  },
+  "extrapolation_metrics": {
+    "mse": 5.13396692276001,
+    "mae": 2.123386859893799,
+    "rmse": 2.2658258809449614
+  }
+}

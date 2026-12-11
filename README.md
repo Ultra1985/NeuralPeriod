@@ -111,21 +111,34 @@ These measurements establish the initial NeuralPeriod baseline. Future architect
 
 ## 🔬 Model Comparison
 
-NeuralPeriod now evaluates models across multiple random seeds using a standardized periodic extrapolation benchmark.
+## 🔬 Benchmark Suite Results
 
-Both models below were evaluated on the sine benchmark using the same training and extrapolation protocol.
+NeuralPeriod evaluates models using a standardized multi-seed periodic extrapolation protocol.
 
-| Model | Extrapolation MSE | Extrapolation MAE | Extrapolation RMSE |
-| --- | ---: | ---: | ---: |
-| MLP | 4.098638 ± 0.870858 | 1.815512 ± 0.229716 | 2.011635 ± 0.227951 |
-| SIREN | **0.502372 ± 0.003616** | **0.636399 ± 0.002570** | **0.708777 ± 0.002553** |
+The current benchmark suite contains three periodic signals:
 
-Under the current sine-wave benchmark, SIREN substantially outperforms the standard Tanh MLP baseline and also shows much lower variation across random seeds.
+- Sine
+- Cosine
+- Multi-frequency: `sin(x) + 0.5 sin(2x)`
 
-These results do **not** imply that SIREN solves periodic extrapolation in general. Additional periodic functions, extrapolation distances, architectures, and experimental conditions must be evaluated before broader conclusions can be made.
+Each model is evaluated across five random seeds. Results are reported as mean ± standard deviation.
 
-Machine-readable benchmark results are available in `results/benchmarks/`.
+| Model | Dataset | Extrapolation MSE | Extrapolation MAE | Extrapolation RMSE |
+| --- | --- | ---: | ---: | ---: |
+| MLP | Sine | 4.098638 ± 0.870858 | 1.815512 ± 0.229716 | 2.011635 ± 0.227951 |
+| MLP | Cosine | 10.995535 ± 4.085468 | 3.097786 ± 0.635936 | 3.252631 ± 0.644925 |
+| MLP | Multi-frequency | 7.373196 ± 1.438033 | 2.509688 ± 0.280049 | 2.701191 ± 0.277066 |
+| SIREN | Sine | **0.502372 ± 0.003616** | **0.636399 ± 0.002570** | **0.708777 ± 0.002553** |
+| SIREN | Cosine | **0.504542 ± 0.004483** | **0.639031 ± 0.002898** | **0.710304 ± 0.003149** |
+| SIREN | Multi-frequency | **0.627089 ± 0.001661** | **0.642516 ± 0.001667** | **0.791889 ± 0.001049** |
 
+Under the current benchmark suite, SIREN consistently achieves substantially lower extrapolation error than the standard Tanh MLP across all three tested periodic signals.
+
+SIREN also exhibits much lower variation across random seeds under these experimental conditions.
+
+These results should not be interpreted as evidence that SIREN solves periodic extrapolation in general. The current suite contains a limited set of synthetic periodic functions, and broader evaluation across frequencies, amplitudes, phases, noise levels, extrapolation distances, and model families is still needed.
+
+Machine-readable results for individual seeds and aggregate measurements are available in `results/benchmarks/`.
 ## 🤝 Contributing
 
 NeuralPeriod is open to contributors interested in machine learning, neural networks, time-series modelling, signal processing, or experimental research.
