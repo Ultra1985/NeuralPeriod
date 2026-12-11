@@ -1,0 +1,24 @@
+{
+  "model_name": "MLP",
+  "dataset_name": "sine",
+  "config": {
+    "train_start": 0.0,
+    "train_end": 12.566370614359172,
+    "test_end": 37.69911184307752,
+    "train_points": 256,
+    "test_points": 512,
+    "epochs": 3000,
+    "learning_rate": 0.001,
+    "seed": 4
+  },
+  "training_metrics": {
+    "mse": 5.560508725466207e-05,
+    "mae": 0.0055999550968408585,
+    "rmse": 0.007456881872113978
+  },
+  "extrapolation_metrics": {
+    "mse": 4.827387809753418,
+    "mae": 2.0001025199890137,
+    "rmse": 2.1971317233505636
+  }
+}
