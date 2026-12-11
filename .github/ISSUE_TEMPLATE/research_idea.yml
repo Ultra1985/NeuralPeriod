@@ -1,0 +1,60 @@
+name: Research Idea
+description: Suggest a research direction or hypothesis for NeuralPeriod
+title: "[Research]: "
+labels:
+  - research
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea that could help us understand periodic extrapolation?
+        Share the hypothesis and how it might be investigated.
+
+  - type: input
+    id: title
+    attributes:
+      label: Idea
+      description: Give the research idea a short name.
+      placeholder: "Example: Frequency-aware loss for periodic extrapolation"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Observation
+      description: What limitation, behavior, or question does this idea address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis
+      description: What do you think might improve or explain periodic extrapolation?
+      placeholder: "Example: Explicit frequency information may help models preserve periodic structure outside the training interval."
+    validations:
+      required: true
+
+  - type: textarea
+    id: investigation
+    attributes:
+      label: Suggested Investigation
+      description: How could this hypothesis be tested?
+      placeholder: Describe a possible experiment or benchmark.
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Add relevant papers, repositories, articles, or other resources if available.
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be interested in helping investigate this idea.
