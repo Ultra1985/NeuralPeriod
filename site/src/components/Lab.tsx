@@ -1,5 +1,5 @@
 import { useDeferredValue, useEffect, useId, useMemo, useState } from "react";
-import { animate, useReducedMotion } from "motion/react";
+import { animate, useReducedMotion } from "framer-motion";
 import { Check, Play, X } from "lucide-react";
 import { Section, Reveal } from "./Section.tsx";
 import { WavePlot } from "./WavePlot.tsx";

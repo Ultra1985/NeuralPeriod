@@ -1,6 +1,6 @@
-import { MotionConfig } from "motion/react";
+import { MotionConfig } from "framer-motion";
 import { Nav } from "./components/Nav.tsx";
-import { Hero } from "./components/Hero.tsx";
+import { Stage } from "./components/Stage.tsx";
 import { Problem } from "./components/Problem.tsx";
 import { Benchmark } from "./components/Benchmark.tsx";
 import { Recovery } from "./components/Recovery.tsx";
@@ -20,7 +20,7 @@ export default function App() {
       </a>
       <Nav />
       <main id="main">
-        <Hero />
+        <Stage />
         <Problem />
         <Benchmark />
         <Recovery />

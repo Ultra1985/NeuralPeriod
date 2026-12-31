@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Section, Reveal } from "./Section.tsx";
 import { MODEL_INFO } from "../data/models.ts";
 import { formatNmse } from "../lib/format.ts";

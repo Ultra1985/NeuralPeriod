@@ -6,11 +6,11 @@ It is built with the following open-source packages and fonts:
 | Package | Use | License |
 | --- | --- | --- |
 | React | UI | MIT |
-| Motion (`motion/react`, formerly Framer Motion) | Animation | MIT |
+| Framer Motion (`framer-motion`) | Animation | MIT |
 | Tailwind CSS | Styling | MIT |
 | Lucide | Icons | ISC |
-| Inter (via `@fontsource-variable/inter`) | Font | SIL OFL 1.1 |
-| JetBrains Mono (via `@fontsource/jetbrains-mono`) | Font | SIL OFL 1.1 |
+| Fira Sans (via `@fontsource/fira-sans`) | Font | SIL OFL 1.1 |
+| Fira Code (via `@fontsource-variable/fira-code`) | Font | SIL OFL 1.1 |
 | Vite, TypeScript | Build tooling | MIT / Apache-2.0 |
 
 Design guidance (palette, type pairing, accessibility checklist) came from the open-source

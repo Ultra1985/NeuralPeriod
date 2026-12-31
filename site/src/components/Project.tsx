@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Boxes, FlaskConical, GitBranch, ListChecks, Radar, ScanSearch, Sigma, TestTube2, Waves } from "lucide-react";
 import { Section, Reveal } from "./Section.tsx";
 import { CountUp } from "./CountUp.tsx";
