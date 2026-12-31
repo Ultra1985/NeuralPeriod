@@ -230,8 +230,9 @@ function Scene() {
     c.setLineDash([]);
     c.fillStyle = "rgba(148,163,184,0.9)";
     c.font = "12px 'Fira Code Variable', monospace";
-    c.fillText("TRAINING", te - 78, 112);
-    c.fillText("UNSEEN →", te + 12, 112);
+    const ly = w < 640 ? 148 : 112; // clear the HUD counter on narrow screens
+    c.fillText("TRAINING", te - 78, ly);
+    c.fillText("UNSEEN →", te + 12, ly);
 
     const trace = (ys: number[], reveal: number, color: string, width: number, alpha: number, glow: number) => {
       const last = Math.floor(reveal * (x.length - 1));
