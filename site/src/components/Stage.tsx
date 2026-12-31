@@ -281,7 +281,7 @@ function Scene() {
 
   return (
     <section id="scene" ref={wrap} className="relative" style={{ height: reduce ? "100dvh" : "520dvh" }}>
-      <div ref={pin} className="sticky top-0 h-dvh overflow-hidden bg-bg">
+      <div ref={pin} className="sticky top-0 h-dvh overflow-hidden">
         <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <canvas
           ref={cv}
