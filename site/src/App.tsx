@@ -1,4 +1,5 @@
 import { MotionConfig } from "framer-motion";
+import { Analytics } from "@vercel/analytics/react";
 import { Nav } from "./components/Nav.tsx";
 import { Stage } from "./components/Stage.tsx";
 import { Problem } from "./components/Problem.tsx";
@@ -30,6 +31,7 @@ export default function App() {
         <Contribute />
       </main>
       <Footer />
+      <Analytics />
     </MotionConfig>
   );
 }
