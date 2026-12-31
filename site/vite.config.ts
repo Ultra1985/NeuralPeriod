@@ -4,6 +4,6 @@ import tailwindcss from "@tailwindcss/vite";
 
 // Served from https://<user>.github.io/NeuralPeriod/ on GitHub Pages.
 export default defineConfig({
-  base: "/NeuralPeriod/",
+  base: process.env.VERCEL ? "/" : "/NeuralPeriod/",
   plugins: [react(), tailwindcss()],
 });
