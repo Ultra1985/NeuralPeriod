@@ -24,7 +24,7 @@ export function Footer() {
         </nav>
       </div>
       <p className="mx-auto mt-10 max-w-6xl px-5 text-xs text-muted sm:px-8">
-        Built with React, Motion (MIT), Tailwind CSS (MIT), Lucide icons (ISC), and the Inter and JetBrains Mono
+        Built with React, Framer Motion (MIT), Tailwind CSS (MIT), Lucide icons (ISC), and the Fira Sans and Fira Code
         fonts (SIL OFL) via Fontsource. Design guidance from the open-source UI UX Pro Max skill. All figures are
         generated from this repository's own models and result files.
       </p>
