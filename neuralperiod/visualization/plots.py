@@ -196,8 +196,14 @@ def plot_frequency_recovery_basin(
     learned_frequencies: list[float],
     output_path: str,
     true_frequency: float = 1.0,
+    tolerance: float | None = None,
 ) -> None:
-    """Plot final learned frequency against frequency initialization."""
+    """Plot final learned frequency against frequency initialization.
+
+    The dotted diagonal marks "no change from initialization". When
+    ``tolerance`` is given, runs that end within it of the true frequency
+    are drawn green (recovered) and the rest red (converged elsewhere).
+    """
 
     if len(initial_frequencies) != len(learned_frequencies):
         raise ValueError(
@@ -215,8 +221,36 @@ def plot_frequency_recovery_basin(
         initial_frequencies,
         learned_frequencies,
         marker="o",
+        color="tab:blue",
         label="Learned frequency",
     )
+
+    plt.plot(
+        initial_frequencies,
+        initial_frequencies,
+        linestyle=":",
+        color="gray",
+        label="Initial frequency",
+    )
+
+    if tolerance is not None:
+        recovered = (
+            np.abs(np.asarray(learned_frequencies) - true_frequency)
+            <= tolerance
+        )
+
+        for mask, color, name in (
+            (recovered, "tab:green", "Recovered"),
+            (~recovered, "tab:red", "Not recovered"),
+        ):
+            if mask.any():
+                plt.scatter(
+                    np.asarray(initial_frequencies)[mask],
+                    np.asarray(learned_frequencies)[mask],
+                    color=color,
+                    zorder=3,
+                    label=name,
+                )
 
     plt.axhline(
         true_frequency,
