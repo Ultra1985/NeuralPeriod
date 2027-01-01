@@ -6,6 +6,7 @@ import numpy as np
 
 from neuralperiod.data.periodic import (
     cosine_function,
+    make_multi_frequency_function,
     multi_frequency_function,
     sine_function,
 )
@@ -18,6 +19,11 @@ DATASETS: dict[str, PeriodicFunction] = {
     "sine": sine_function,
     "cosine": cosine_function,
     "multi_frequency": multi_frequency_function,
+    "three_frequency": make_multi_frequency_function(
+        amplitudes=(1.0, 0.5, 0.25),
+        frequencies=(1.0, 2.0, 3.0),
+        phases=(0.0, 0.5, 1.0),
+    ),
 }
 
 
