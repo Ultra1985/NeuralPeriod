@@ -53,3 +53,6 @@ def test_unknown_dataset_rejected() -> None:
     ):
         get_dataset_function("does_not_exist")
         
+
+def test_three_frequency_dataset_registered() -> None:
+    assert "three_frequency" in list_datasets()
