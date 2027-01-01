@@ -1,7 +1,7 @@
 """Periodic dataset generation utilities for NeuralPeriod."""
 
 from dataclasses import dataclass
-from typing import Callable
+from typing import Callable, Sequence
 
 import numpy as np
 import torch
@@ -31,6 +31,38 @@ def cosine_function(x: np.ndarray) -> np.ndarray:
 def multi_frequency_function(x: np.ndarray) -> np.ndarray:
     """Periodic signal containing multiple frequencies."""
     return np.sin(x) + 0.5 * np.sin(2 * x)
+
+
+def make_multi_frequency_function(
+    amplitudes: Sequence[float],
+    frequencies: Sequence[float],
+    phases: Sequence[float] | None = None,
+) -> Callable[[np.ndarray], np.ndarray]:
+    """Build ``y = sum_i a_i sin(w_i x + phi_i)`` for any number of components."""
+
+    if len(amplitudes) == 0:
+        raise ValueError("at least one component is required")
+
+    if len(frequencies) != len(amplitudes):
+        raise ValueError(
+            "amplitudes and frequencies must have equal length"
+        )
+
+    phases = [0.0] * len(amplitudes) if phases is None else phases
+
+    if len(phases) != len(amplitudes):
+        raise ValueError("phases must match amplitudes in length")
+
+    if any(frequency <= 0 for frequency in frequencies):
+        raise ValueError("frequencies must be greater than zero")
+
+    def function(x: np.ndarray) -> np.ndarray:
+        return sum(
+            a * np.sin(w * x + p)
+            for a, w, p in zip(amplitudes, frequencies, phases)
+        )
+
+    return function
 
 
 def generate_periodic_dataset(
