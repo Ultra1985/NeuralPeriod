@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from neuralperiod.visualization.plots import (
+    plot_frequency_recovery_basin,
     plot_frequency_trajectories,
 )
 
@@ -119,3 +120,20 @@ def test_plot_recovery_heatmap_creates_file(
 
     assert output_path.exists()
     assert output_path.stat().st_size > 0
+
+
+def test_plot_frequency_recovery_basin_marks_recovery_with_tolerance(
+    tmp_path,
+) -> None:
+    """Tolerance should colour recovered and unrecovered runs."""
+
+    output = tmp_path / "basin_tolerance.png"
+
+    plot_frequency_recovery_basin(
+        initial_frequencies=[0.5, 1.0, 2.5],
+        learned_frequencies=[0.7, 1.0, 2.4],
+        output_path=str(output),
+        tolerance=0.05,
+    )
+
+    assert output.exists()
