@@ -65,14 +65,18 @@ class BenchmarkRunner:
             noise_seed=self.config.seed,
         )
 
-        train_model(
-            model=model,
-            x_train=dataset.x_train,
-            y_train=dataset.y_train,
-            epochs=self.config.epochs,
-            learning_rate=self.config.learning_rate,
-            device=self.device,
-        )
+        if hasattr(model, "fit"):
+            # Closed-form baselines (e.g. FFT) estimate parameters directly.
+            model.fit(dataset.x_train, dataset.y_train)
+        else:
+            train_model(
+                model=model,
+                x_train=dataset.x_train,
+                y_train=dataset.y_train,
+                epochs=self.config.epochs,
+                learning_rate=self.config.learning_rate,
+                device=self.device,
+            )
 
         model.eval()
 
