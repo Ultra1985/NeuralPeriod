@@ -4,6 +4,8 @@ from dataclasses import dataclass
 
 from neuralperiod.benchmark.runner import ModelFactory
 from neuralperiod.models.constant import ConstantPredictor
+from neuralperiod.models.fft_baseline import FFTHarmonic
+from neuralperiod.models.fourier import FourierMLP
 from neuralperiod.models.harmonic import HarmonicModel
 from neuralperiod.models.learned_harmonic import make_learned_harmonic
 from neuralperiod.models.mlp import MLP
@@ -71,6 +73,23 @@ def make_learned_frequency() -> HarmonicModel:
     )
 
 
+def make_fourier_mlp() -> FourierMLP:
+    """Create the Fourier-feature MLP baseline."""
+
+    return FourierMLP(
+        input_dim=1,
+        hidden_dim=128,
+        hidden_layers=3,
+        output_dim=1,
+    )
+
+
+def make_fft_harmonic() -> FFTHarmonic:
+    """Create the classical FFT frequency-estimation baseline."""
+
+    return FFTHarmonic()
+
+
 MODELS: dict[str, ModelSpec] = {
     "constant": ModelSpec(
         factory=make_constant,
@@ -86,6 +105,14 @@ MODELS: dict[str, ModelSpec] = {
     ),
     "snake": ModelSpec(
         factory=make_snake_mlp,
+        learning_rate=1e-3,
+    ),
+    "fourier_mlp": ModelSpec(
+        factory=make_fourier_mlp,
+        learning_rate=1e-3,
+    ),
+    "fft": ModelSpec(
+        factory=make_fft_harmonic,
         learning_rate=1e-3,
     ),
     "learned_harmonic": ModelSpec(
